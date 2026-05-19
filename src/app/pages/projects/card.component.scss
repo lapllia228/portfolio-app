@@ -1,0 +1,182 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .875rem;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  position: relative;
+  animation: cardIn .35s ease backwards;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    border-radius: 12px 12px 0 0;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity .25s;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-2);
+    box-shadow: 0 10px 32px rgba(0,0,0,.2);
+    &::before { opacity: 1; }
+  }
+
+  &--muted { opacity: .65; }
+
+  &--list {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    &:hover { transform: translateX(3px); }
+
+    h3 { font-size: .95rem; }
+    p { display: none; }
+    .card__body { flex: 1; gap: .25rem; }
+    .card__tags { flex-wrap: nowrap; overflow: hidden; max-width: 260px; }
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    .date {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--text-3);
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    flex: 1;
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-1);
+      letter-spacing: -.01em;
+      margin: 0;
+    }
+
+    p {
+      font-size: .85rem;
+      color: var(--text-2);
+      line-height: 1.6;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  &__links {
+    display: flex;
+    gap: .4rem;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .2s;
+      &:hover { color: var(--text-1); border-color: var(--border-2); }
+
+      &.live {
+        background: rgba(var(--accent-rgb),.08);
+        border-color: rgba(var(--accent-rgb),.25);
+        color: var(--accent);
+        &:hover { background: rgba(var(--accent-rgb),.15); }
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: .3rem;
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      color: var(--text-3);
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .act-edit:hover { color: var(--accent); border-color: rgba(var(--accent-rgb),.4); }
+    .act-del:hover { color: var(--error); border-color: rgba(var(--error-rgb),.4); background: rgba(var(--error-rgb),.07); }
+  }
+}
+
+.status {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 20px;
+
+  &--published { background: rgba(34,197,94,.12); color: #22c55e; }
+  &--draft     { background: rgba(250,204,21,.12); color: #facc15; }
+  &--archived  { background: rgba(148,163,184,.1); color: #94a3b8; }
+}
+
+.featured {
+  font-size: .75rem;
+  color: var(--accent);
+}
+
+.tag {
+  font-size: .7rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(var(--accent-rgb),.07);
+  color: var(--accent);
+  border: 1px solid rgba(var(--accent-rgb),.18);
+  white-space: nowrap;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

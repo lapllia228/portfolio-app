@@ -1,0 +1,75 @@
+<div class="overlay" (click)="cancel.emit()">
+  <div class="modal" (click)="$event.stopPropagation()">
+
+    <div class="modal__head">
+      <h2>{{ isEdit ? 'Edit Project' : 'New Project' }}</h2>
+      <button class="close" (click)="cancel.emit()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+
+      <div class="f">
+        <label>Назва *</label>
+        <input formControlName="title" type="text" placeholder="My Project" [class.bad]="err('title','required')">
+        @if (err('title','required')) { <em>Обов'язкове поле</em> }
+      </div>
+
+      <div class="f">
+        <label>Опис *</label>
+        <textarea formControlName="description" rows="3" placeholder="Короткий опис..." [class.bad]="err('description','required')"></textarea>
+        @if (err('description','required')) { <em>Обов'язкове поле</em> }
+      </div>
+
+      <div class="f">
+        <label>Технології *</label>
+        <div class="tag-field">
+          @for (t of tags; track t) {
+            <span class="tag-pill">{{ t }}<button type="button" (click)="removeTag(t)">×</button></span>
+          }
+          <input type="text" [(ngModel)]="tagInput" [ngModelOptions]="{standalone:true}"
+                 placeholder="Angular…" (keydown.enter)="addTag($event)" (keydown.comma)="addTag($event)">
+        </div>
+        <small>Enter або кома для додавання</small>
+      </div>
+
+      <div class="row">
+        <div class="f">
+          <label>GitHub URL *</label>
+          <input formControlName="githubUrl" type="url" placeholder="https://github.com/…" [class.bad]="err('githubUrl','required')||err('githubUrl','url')">
+          @if (err('githubUrl','required')) { <em>Обов'язкове поле</em> }
+          @if (err('githubUrl','url')) { <em>Некоректний URL</em> }
+        </div>
+        <div class="f">
+          <label>Live URL</label>
+          <input formControlName="liveUrl" type="url" placeholder="https://…" [class.bad]="err('liveUrl','url')">
+          @if (err('liveUrl','url')) { <em>Некоректний URL</em> }
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="f">
+          <label>Статус</label>
+          <select formControlName="status">
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+            <option value="archived">Archived</option>
+          </select>
+        </div>
+        <div class="f f--mid">
+          <label class="check-label">
+            <input type="checkbox" formControlName="featured">
+            Featured
+          </label>
+        </div>
+      </div>
+
+      <div class="form__actions">
+        <button type="button" class="btn-ghost" (click)="cancel.emit()">Скасувати</button>
+        <button type="submit" class="btn-primary">{{ isEdit ? 'Оновити' : 'Зберегти' }}</button>
+      </div>
+
+    </form>
+  </div>
+</div>
