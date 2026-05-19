@@ -26,12 +26,4 @@ src/app/
     └── about/    стек, таймлайн, контакти
 ```
 
-## Деплой на GitHub Pages
 
-1. Завантаж на GitHub у репо з назвою `portfolio-app`
-2. Settings → Pages → Source: `gh-pages` branch
-3. Push в `main` — GitHub Actions задеплоїть автоматично
-
-Або вручну: `npm run deploy`
-
-> Якщо назва репо інша — зміни `--base-href` у `package.json` → `build:prod`
